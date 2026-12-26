@@ -182,6 +182,18 @@
             if ((r.ing || []).length) { t.appendChild(u); t.appendChild(o); } else t.appendChild(el('p', 'Rien à cuisiner.'));
             d.appendChild(t);
           });
+          // les cartes de fidélité : à la caisse, il n'y a pas toujours de réseau
+          if ((c.cartes || []).length) d.appendChild(el('h2', '💳 Mes cartes', 'font-size:19px;margin:20px 0 8px'));
+          (c.cartes || []).forEach(function (x) {
+            var t = el('details', '', 'background:#fff;border-radius:14px;padding:12px 14px;margin:0 0 8px'), bord = x.carre ? 4 : 10, k = x.carre ? 8 : 4;
+            var v = document.createElement('canvas'), w = x.rangs[0].length + 2 * bord, h = x.carre ? x.rangs.length + 2 * bord : 40;
+            t.appendChild(el('summary', x.nom, 'font-weight:700;cursor:pointer'));
+            v.width = w * k; v.height = h * k;
+            v.setAttribute('style', 'display:block;margin:12px auto 6px;width:100%;image-rendering:pixelated;' + (x.carre ? 'max-width:290px' : 'height:140px'));
+            var g = v.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, v.width, v.height); g.fillStyle = '#000';
+            x.rangs.forEach(function (r, y) { for (var i = 0; i < r.length; i++) if (r[i] === '1') g.fillRect((i + bord) * k, x.carre ? (y + bord) * k : 0, k, x.carre ? k : v.height); });
+            t.appendChild(v); t.appendChild(el('p', x.num, 'text-align:center;font-weight:700;margin:0;overflow-wrap:anywhere')); d.appendChild(t);
+          });
           d.appendChild(el('h2', '🛒 Mes courses', 'font-size:19px;margin:20px 0 8px'));
           (c.courses || []).forEach(function (x) {
             var l = el('label', '', 'display:flex;gap:12px;align-items:center;background:#fff;border-radius:12px;padding:11px 14px;margin:0 0 6px');
